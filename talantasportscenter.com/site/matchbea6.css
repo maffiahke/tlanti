@@ -1,0 +1,298 @@
+@font-face {
+  font-family: Anton;
+  src: url("../talantasportscity.com/_next/static/media/anton_latin_400_normal-s.p.2c_xnsc2yf3c2.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Barlow;
+  src: url("../talantasportscity.com/_next/static/media/barlow_latin_400_normal-s.p.2g-m-43w4inzo.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Barlow;
+  src: url("../talantasportscity.com/_next/static/media/barlow_latin_700_normal-s.p.3vb5yshewhzs1.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+* { box-sizing: border-box; }
+html { color-scheme: dark; scroll-behavior: smooth; }
+body { margin: 0; background: #070708; color: #fff; font-family: Barlow, "Segoe UI", sans-serif; line-height: 1.45; }
+a { color: #fff; }
+img { max-width: 100%; }
+h1, h2 { font-family: Anton, Impact, sans-serif; font-weight: 400; letter-spacing: 0.02em; }
+.wrap { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+.top {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 60px;
+  padding: 8px 28px;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 5;
+  color: #F5F1EA;
+}
+.brand { display: flex; gap: 10px; align-items: center; text-decoration: none; color: #fff; min-width: 0; }
+.brand img.mark { width: auto; height: 40px; }
+.brand-name { font-family: Anton, Impact, sans-serif; font-weight: 400; letter-spacing: 0.02em; font-size: 20px; white-space: nowrap; }
+.desk-nav { display: flex; gap: 8px; margin-left: 18px; }
+.desk-nav a { text-decoration: none; color: #F5F1EA; font-size: 16px; font-weight: 300; padding: 10px 14px; }
+.desk-nav a.here { text-decoration: underline; text-underline-offset: 8px; }
+.spacer { flex: 1; }
+.mine { display: inline-flex; align-items: center; gap: 8px; color: #fff; text-decoration: none; font-weight: 700; border: 1.5px solid rgba(245,241,234,.55); border-radius: 2px; min-height: 40px; padding: 0 12px; white-space: nowrap; }
+.mine + .mine { margin-left: 8px; }
+.iconbtn { width: 44px; height: 44px; border: 0; background: transparent; color: #fff; display: grid; place-items: center; cursor: pointer; }
+.tickets { background: #0A7A3D; color: #fff; text-decoration: none; font-weight: 700; border-radius: 2px; min-height: 40px; padding: 0 14px; display: inline-flex; align-items: center; }
+.tickets:hover { background: #08652F; }
+.menu { display: none; background: transparent; color: #fff; border: 0; width: 40px; height: 40px; padding: 0; place-items: center; }
+.burger, .burger:before, .burger:after { display: block; width: 16px; height: 2px; background: #fff; position: relative; }
+.burger:before, .burger:after { content: ""; position: absolute; left: 0; }
+.burger:before { top: -5px; }
+.burger:after { top: 5px; }
+.menu-panel { display: none; }
+.hero {
+  position: relative;
+  min-height: 640px;
+  background: #111 url("../talantasportscity.com/brand/stadium-plate-1440.webp") 68% 100%/cover no-repeat;
+  display: flex;
+  align-items: center;
+}
+.hero-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.55) 36%, rgba(0, 0, 0, 0.08) 62%);
+}
+.hero-copy { position: relative; width: min(640px, calc(100% - 48px)); margin-left: max(28px, calc((100% - 1160px) / 2)); padding: 108px 0 64px; }
+.crumb { margin: 0 0 18px; color: rgba(255,255,255,.82); font-size: 14px; }
+.live {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.45);
+  border-radius: 999px;
+  padding: 4px 12px 4px 4px;
+  font-size: 14px;
+}
+.live span { background: #e10600; color: #fff; border-radius: 999px; padding: 4px 10px; font-weight: 700; font-size: 13px; }
+.crests { display: flex; gap: 14px; align-items: center; margin: 22px 0 8px; }
+.crests img { width: 72px; height: 72px; object-fit: contain; }
+.crest-line { width: 1px; height: 36px; background: rgba(255, 255, 255, 0.7); }
+h1 { font-size: clamp(64px, 7.4vw, 96px); line-height: 0.88; margin: 8px 0 16px; }
+.hero-copy > p { margin: 0; color: #f2f2f2; font-size: 16px; }
+.hero-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 28px; }
+.solid, .ghost, .continue, .about {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 18px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 700;
+}
+.solid { background: #fff; color: #111; border-radius: 2px; }
+.ghost { background: rgba(18, 18, 20, 0.72); color: #fff; border: 0; border-radius: 2px; gap: 8px; font: 700 16px Barlow, "Segoe UI", sans-serif; cursor: pointer; }
+.share-note { margin: 10px 0 0; font-size: 14px; }
+.countdown {
+  position: relative;
+  background: #111 url("../brand/stadium/bowl-1200.webp") center/cover no-repeat;
+  padding: 28px 0 40px;
+}
+.countdown:before { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, 0.72); }
+.countdown .wrap { position: relative; }
+.count-label { margin: 0 0 12px; color: #eee; }
+.count { display: grid; grid-template-columns: repeat(4, 72px); gap: 10px; }
+.count div { background: rgba(18, 18, 20, 0.82); border-radius: 10px; text-align: center; padding: 12px 4px 8px; }
+.count b { display: block; font-size: 32px; font-weight: 700; letter-spacing: 0.02em; }
+.count span { color: #bdbdc2; font-size: 12px; }
+.choose { padding: 64px 0 24px; }
+.choose-grid {
+  width: min(1120px, calc(100% - 48px));
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  column-gap: 48px;
+}
+.intro { grid-column: 1; }
+.map-col { grid-column: 1; }
+.order { grid-column: 2; grid-row: 2; position: sticky; top: 88px; align-self: start; }
+.kicker { letter-spacing: 0.18em; color: #b7b7bc; font-size: 12px; margin: 0 0 8px; }
+.intro h2 { font-size: clamp(48px, 5vw, 72px); line-height: 0.92; margin: 0 0 12px; }
+.lead { max-width: 520px; color: #d5d5d8; margin: 0 0 28px; }
+.map-head { display: flex; justify-content: space-between; gap: 12px; color: #b7b7bc; font-size: 13px; margin-bottom: 8px; }
+.map-head a { color: #fff; font-weight: 700; text-decoration: none; }
+.bowl { width: 100%; height: auto; display: block; }
+.bowl .zone { cursor: pointer; }
+.bowl .zone text { font-family: Barlow, "Segoe UI", sans-serif; font-weight: 700; pointer-events: none; }
+.bowl .zone.on path { stroke: #fff; stroke-width: 2; }
+.bowl .zone:hover path { filter: brightness(1.12); }
+.pitch-label { fill: rgba(255, 255, 255, 0.88); font-size: 10px; letter-spacing: 0.16em; font-family: Barlow, "Segoe UI", sans-serif; font-weight: 700; }
+.cat {
+  width: 100%;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  text-align: left;
+  background: transparent;
+  color: #fff;
+  border: 0;
+  border-bottom: 1px solid #2a2a2e;
+  padding: 16px 0;
+  cursor: pointer;
+}
+.cat i { width: 12px; height: 12px; border-radius: 2px; display: block; flex: none; }
+.cat.on i { outline: 2px solid #fff; }
+.cat span { flex: 1; }
+.cat small { display: block; color: #aaa; font-weight: 400; }
+.order h2 { font-size: 28px; margin: 0 0 8px; letter-spacing: 0.04em; }
+#order-empty, #order-pick { color: #c8c8cc; margin: 0 0 16px; }
+#order-pick b, #order-pick strong { display: block; color: #fff; }
+#order-pick span { display: block; }
+#order-pick strong { margin-top: 8px; font-size: 22px; }
+.order .continue { width: 100%; background: #1f8f4d; color: #fff; margin-top: 4px; }
+.order .continue.is-idle { background: #143d28; color: #8fbfa4; pointer-events: none; }
+.secure { text-align: center; color: #b7b7bc; font-size: 13px; margin: 12px 0 0; }
+.stadium, .there, .arrive, .questions { padding: 28px 0 56px; }
+.stadium-grid, .there-grid {
+  width: min(1120px, calc(100% - 48px));
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+.stadium-grid img { width: 100%; height: 420px; object-fit: cover; border-radius: 12px; display: block; }
+.stadium h2, .there h2, .arrive h2, .questions h2 {
+  font-size: clamp(40px, 4.4vw, 58px);
+  line-height: 0.95;
+  margin: 0 0 16px;
+}
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); margin: 22px 0 26px; }
+.stats div { padding: 4px 16px; }
+.stats div + div { border-left: 1px solid #3a3a40; }
+.stats b, .stats span { display: block; }
+.stats b { font-size: 18px; }
+.stats span { color: #aaa; font-size: 13px; }
+.about { background: #1f8f4d; color: #fff; }
+.fact, .policy { display: flex; gap: 14px; align-items: flex-start; margin: 0 0 22px; }
+.fact-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid #3a3a40;
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: #ddd;
+}
+.fact p, .policy p { margin: 0; color: #d5d5d8; }
+.hint { color: #9a9aa0; font-size: 14px; margin-top: 6px; }
+.fact a { font-weight: 700; }
+.map-frame { position: relative; border-radius: 16px; overflow: hidden; min-height: 280px; }
+.map-frame iframe { width: 100%; height: 320px; border: 0; display: block; }
+.map-open {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  background: #1a73e8;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+.policies { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 48px; }
+.policy h3 { margin: 0 0 4px; font-size: 16px; }
+.official { border-left: 3px solid #1f8f4d; padding: 4px 0 4px 12px; color: #ddd; margin: 8px 0 0; }
+.questions .narrow { max-width: 760px; }
+details { border-bottom: 1px solid #2a2a2e; padding: 16px 0; }
+summary { cursor: pointer; font-weight: 700; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+summary::-webkit-details-marker { display: none; }
+summary:after { content: ""; width: 8px; height: 8px; border-right: 2px solid #aaa; border-bottom: 2px solid #aaa; transform: rotate(45deg); flex: none; }
+details[open] summary:after { transform: rotate(-135deg); margin-top: 4px; }
+details p { color: #c8c8cc; }
+.more { font-weight: 700; text-decoration: none; }
+.foot { padding: 48px 0 36px; background: #0E0C10; }
+.roof { display: block; height: 88px; width: auto; margin-bottom: 12px; }
+.foot h2 { font-size: clamp(30px, 4vw, 44px); margin: 0 0 28px; letter-spacing: 0.01em; }
+.cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.foot-end { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 8px; }
+.foot a, .contact p { display: block; color: #ddd; text-decoration: none; margin: 8px 0; }
+.label { letter-spacing: 0.14em; font-size: 12px; color: #9a9aa0; margin: 0 0 8px; }
+.legal { color: #8d8d93; font-size: 13px; margin: 8px 0 0; }
+.trust { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 36px 0 22px; }
+.trust p { margin: 0; }
+.trust b, .trust span { display: block; }
+.trust span { color: #aaa; font-size: 13px; font-weight: 400; }
+.trust-icon { display: block; margin-bottom: 8px; }
+.mpesa-word { color: #3dba6a; letter-spacing: 0.08em; font-size: 13px; margin-bottom: 6px; }
+.social { display: flex; gap: 10px; margin: 8px 0 16px; }
+.social a {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: #1c1c20;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  text-decoration: none;
+}
+.sheet { background: #F6F4F0; color: #3A3640; padding: 36px 0 28px; }
+.sheet .plain { font-family: Barlow, "Segoe UI", sans-serif; font-weight: 700; letter-spacing: 0; font-size: 28px; line-height: 1.2; color: #14121A; margin: 28px 0 14px; }
+.sheet .plain:first-child { margin-top: 0; }
+.know { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.know div { background: #fff; padding: 16px 18px; }
+.know div:nth-child(1) { grid-column: 1; grid-row: 1; }
+.know div:nth-child(2) { grid-column: 2; grid-row: 1 / span 2; }
+.know div:nth-child(3) { grid-column: 1; grid-row: 2; }
+.know span, .know b { display: block; }
+.know span { color: #5F5A63; font-size: 14px; }
+.know b { color: #14121A; font-size: 18px; margin-top: 4px; }
+.included { list-style: none; margin: 0; padding: 18px 20px; background: #fff; }
+.included li { position: relative; padding: 6px 0 6px 28px; color: #3A3640; }
+.included li:before { content: ""; position: absolute; left: 0; top: 10px; width: 14px; height: 8px; border-left: 2px solid #0A7A3D; border-bottom: 2px solid #0A7A3D; transform: rotate(-45deg); }
+.rules { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.rules article { background: #fff; padding: 22px 20px; }
+.rules h3 { margin: 12px 0 6px; font-size: 18px; color: #14121A; }
+.rules p, .sheet .fact p, .sheet details p { color: #3A3640; }
+.rule-icon { color: #14121A; display: block; }
+.there-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-bottom: 18px; }
+.sheet .fact-icon { border: 0; width: auto; height: auto; color: #14121A; }
+.sheet .hint { color: #5F5A63; }
+.sheet .map-frame { border-radius: 0; }
+.sheet details { background: #fff; border: 0; border-bottom: 1px solid #E4E0DA; padding: 0 16px; }
+.sheet summary { min-height: 56px; color: #14121A; }
+.sheet .more { color: #14121A; }
+html[data-theme=dark] .sheet { background: #0E0C10; color: #CFC7BB; }
+html[data-theme=dark] .sheet .plain, html[data-theme=dark] .know b, html[data-theme=dark] .rules h3, html[data-theme=dark] .sheet summary, html[data-theme=dark] .sheet .more { color: #F5F1EA; }
+html[data-theme=dark] .know div, html[data-theme=dark] .included, html[data-theme=dark] .rules article, html[data-theme=dark] .sheet details { background: #18151C; }
+html[data-theme=dark] .included li, html[data-theme=dark] .rules p, html[data-theme=dark] .sheet .fact p, html[data-theme=dark] .sheet details p { color: #D6CFD8; }
+html[data-theme=dark] .rule-icon, html[data-theme=dark] .sheet .fact-icon { color: #F5F1EA; }
+@media (max-width: 1199px) {
+  .desk-nav { display: none; }
+  .menu { display: grid; }
+  .menu-panel:not([hidden]) { display: grid; position: absolute; top: 60px; left: 0; right: 0; z-index: 6; background: #0E0C10; padding: 12px 22px 16px; gap: 12px; }
+}
+@media (max-width: 599px) {
+  .tickets, .brand-name { display: none; }
+}
+@media (max-width: 899px) {
+  .menu { display: grid; margin-left: 0; }
+  .menu-panel:not([hidden]) { display: grid; position: absolute; top: 60px; left: 0; right: 0; z-index: 6; gap: 12px; padding: 8px 16px 16px; background: #070708; }
+  .menu-panel a { text-decoration: none; }
+  .hero { min-height: 520px; }
+  .hero-copy { width: auto; padding: 96px 16px 32px; }
+  .know, .rules, .there-facts { grid-template-columns: 1fr; }
+  .know div:nth-child(1), .know div:nth-child(2), .know div:nth-child(3) { grid-column: auto; grid-row: auto; }
+  h1 { font-size: 52px; }
+  .choose-grid, .stadium-grid, .there-grid { display: block; width: auto; padding: 0 16px; }
+  .order { position: static; margin-top: 12px; }
+  .stadium-grid img { height: 220px; margin-bottom: 18px; }
+  .policies, .cols, .trust { grid-template-columns: 1fr; }
+  .wrap { width: auto; padding: 0 16px; }
+  .count { grid-template-columns: repeat(4, 1fr); }
+}

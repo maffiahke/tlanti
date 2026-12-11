@@ -1,0 +1,9 @@
+{
+  "_comment": "Stack Hero (stackhero.co.ke) credentials. Get account_id + secret_key from the merchant portal under Linked accounts; webhook_secret (whsec_...) from the account's webhook settings. While account_id/secret_key are empty the server runs in DEMO mode: M-Pesa prompts are simulated and auto-confirm after ~8 seconds. Never commit the real secret_key.",
+  "account_id": "",
+  "secret_key": "",
+  "webhook_secret": "",
+  "public_base_url": "",
+  "crypto_address": "",
+  "crypto_network": "TRC20"
+}

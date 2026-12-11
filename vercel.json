@@ -1,0 +1,19 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "outputDirectory": "talantasportscenter.com",
+  "rewrites": [
+    { "source": "/payments/status.php", "destination": "/api/payments-status" },
+    { "source": "/seatmap/api.php", "destination": "/api/seatmap" },
+    { "source": "/pay/return", "destination": "/api/pay-return" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)\\.(?:css|js|webp|png|jpg|jpeg|svg|woff2?|ico|gif)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }]
+    },
+    {
+      "source": "/(.*)\\.html",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
+    }
+  ]
+}

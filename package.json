@@ -1,0 +1,14 @@
+{
+  "name": "talanta-sports-city",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Talanta Sports City static site + Stack Hero M-Pesa ticketing API (Vercel serverless)",
+  "main": "server/server.js",
+  "scripts": {
+    "dev": "node server/server.js",
+    "start": "node server/server.js"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  }
+}

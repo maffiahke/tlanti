@@ -1,0 +1,150 @@
+@font-face{font-family:Anton;src:url(../talantasportscity.com/_next/static/media/anton_latin_400_normal-s.p.2c_xnsc2yf3c2e794.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Barlow;src:url(../talantasportscity.com/_next/static/media/barlow_latin_300_normal-s.p.2q03ybu9xya2le794.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:Barlow;src:url(../talantasportscity.com/_next/static/media/barlow_latin_400_normal-s.p.2g-m-43w4inzoe794.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Barlow;src:url(../talantasportscity.com/_next/static/media/barlow_latin_700_normal-s.p.3vb5yshewhzs1e794.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{color-scheme:light;--bg:#F6F4F0;--surface:#fff;--ink:#14121A;--body:#3A3640;--muted:#5F5A63;--line:#E4E0DA;--primary:#0A7A3D;--primary-hover:#08652F;--night:#0E0C10;--night-body:#CFC7BB}
+html[data-theme=dark]{color-scheme:dark;--bg:#0E0C10;--surface:#1A1720;--ink:#F5F1EA;--body:#CFC7BB;--muted:#A39B92;--line:#2A2630}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{min-height:100vh;background:var(--bg);color:var(--body);font:400 16px/1.5 Barlow,system-ui,sans-serif;display:flex;flex-direction:column}
+a{color:inherit}
+img{max-width:100%;display:block}
+.top{display:flex;align-items:center;gap:22px;min-height:72px;padding:10px 22px;background:#0E0C10 url(../talantasportscity.com/brand/stadium-plate-1440.webp) center/cover;color:#F5F1EA}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-weight:700;letter-spacing:.04em;min-width:0}
+.brand img{width:46px;height:46px;object-fit:contain;flex:none}
+.brand-name{white-space:nowrap}
+.menu{display:none}
+.nav{display:flex;gap:18px;margin-left:12px}
+.nav a{color:#F5F1EA;text-decoration:none;font-weight:600}
+.spacer{flex:1}
+.iconbtn,.tickets{border:0;cursor:pointer;text-decoration:none}
+.iconbtn{width:40px;height:40px;border-radius:999px;background:transparent;color:#fff}
+.mine{display:inline-flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:700;border:1px solid rgba(255,255,255,.9);border-radius:8px;padding:8px 12px;background:rgba(0,0,0,.28);white-space:nowrap}
+.mine+.mine{margin-left:8px}
+.tickets{background:var(--primary);color:#fff;font-weight:700;padding:10px 16px;border-radius:2px}
+.tickets:hover{background:var(--primary-hover)}
+.wrap{width:min(760px,calc(100% - 32px));margin:48px auto 64px}
+.wrap.auth{width:min(448px,100%);margin:0 auto;padding:48px 16px 64px}
+.wrap.acct{width:min(920px,calc(100% - 48px));margin-top:36px}
+.tabs{display:flex;flex-wrap:wrap;margin:6px 0 22px}
+.tabs a{display:inline-flex;align-items:center;justify-content:center;flex:1 1 160px;min-width:0;min-height:48px;padding:0 18px;text-decoration:none;font-weight:700;background:#fff;color:var(--ink);border:1px solid #e6e1d8}
+.tabs a.on{background:#14121A;color:#fff;border-color:#14121A}
+.when{display:flex;gap:22px;margin:0 0 18px}
+.when a{font-weight:700;text-decoration:none;color:var(--ink);padding-bottom:3px}
+.when a.on{box-shadow:inset 0 -2px 0 var(--ink)}
+.panel{background:#fff;border:1px solid #ece7e0;padding:22px 24px;margin:0 0 16px}
+.panel h2{font-family:Barlow,sans-serif;font-weight:700;font-size:22px;letter-spacing:0;margin:0 0 4px}
+.panel p{margin:0;color:#5c564f}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.chips a{background:#f3f1ec;color:var(--ink);text-decoration:none;font-weight:600;border-radius:6px;padding:8px 14px}
+.chips a.on{background:#14121A;color:#fff}
+.out{display:inline-flex;align-items:center;min-height:40px;margin-top:14px;padding:0 14px;border:1px solid #14121A;background:#fff;color:#14121A;font:700 15px Barlow,sans-serif;cursor:pointer}
+h1{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.02em;font-size:56px;line-height:.95;color:var(--ink);margin:0 0 16px}
+h2{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:32px;color:var(--ink);margin:28px 0 8px}
+.lead{margin:0 0 22px;max-width:46ch}
+label{display:block;font-size:14px;font-weight:700;color:var(--ink);margin:0 0 14px}
+input[type=text],input[type=email],input[type=tel],input[type=password],select,textarea{display:block;width:100%;margin-top:6px;min-height:48px;border:1px solid #cfc8be;background:var(--surface);color:var(--ink);padding:10px 12px;font:500 16px Barlow,sans-serif;border-radius:2px}
+textarea{min-height:96px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:500;color:var(--body)}
+.check input{margin-top:4px}
+.go{width:100%;min-height:48px;border:0;border-radius:2px;background:var(--primary);color:#fff;font:700 16px Barlow,sans-serif;cursor:pointer}
+.go:hover{background:var(--primary-hover)}
+.fine{color:var(--muted);font-size:14px}
+.fine a{color:var(--ink)}
+.err{background:#FCEDEB;color:#A3190F;padding:10px 12px;border-radius:2px}
+.ok{background:#E8F3EC;color:#17663A;padding:10px 12px;border-radius:2px}
+.card{background:var(--surface);border:1px solid var(--line);padding:16px;margin:0 0 12px}
+.card h3{margin:0 0 6px;color:var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row a,.row button{font-weight:700}
+.foot{margin-top:auto;background:#0E0C10;color:var(--night-body);padding:36px 22px 20px}
+.foot-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;max-width:1100px;margin:0 auto}
+.foot h3{color:#fff;font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 8px}
+.foot a{color:var(--night-body);display:block;text-decoration:none;margin:4px 0}
+.foot a:hover{color:#fff}
+.legal{max-width:1100px;margin:18px auto 0;color:#8d867c;font-size:13px}
+@media(max-width:640px){
+  h1{font-size:42px}
+  .top{flex-wrap:wrap;gap:8px;padding:8px 12px}
+  .menu{display:inline-flex;align-items:center;justify-content:center}
+  .brand-name{display:none}
+  .nav{display:none;flex-basis:100%;flex-direction:column;gap:12px;margin:0;padding:4px 4px 8px}
+  .nav.open{display:flex}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .wrap.acct{width:min(920px,calc(100% - 24px))}
+  .legal{overflow-wrap:anywhere}
+}
+@media(min-width:640px){
+  .wrap.auth{padding:48px 24px 64px}
+}
+.top.bar,.top.over{position:absolute;left:0;right:0;top:0;z-index:2;height:60px;min-height:60px;padding:0 max(32px,calc((100% - 1160px) / 2 + 32px));gap:6px;background:transparent;flex-wrap:nowrap}
+.top.bar .brand,.top.over .brand{gap:10px;min-height:44px;font-weight:400;letter-spacing:0}
+.top.bar .brand img.mark,.top.over .brand img.mark{width:auto;height:40px}
+.top.bar .mark.mini,.top.over .mark.mini{display:none}
+.top.bar .brand-name,.top.over .brand-name{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:20px;line-height:1;letter-spacing:.02em;text-transform:uppercase;color:#fff}
+.top.bar .brand-name .stack,.top.over .brand-name .stack{display:none}
+.top.bar .nav,.top.over .nav{margin-left:36px;gap:4px}
+.top.bar .nav a,.top.over .nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;font-weight:300;font-size:16px;letter-spacing:.01em}
+.top.bar .nav a:hover,.top.over .nav a:hover{text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:1px}
+.top.bar .tickets,.top.over .tickets{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;font-size:14px;border-radius:2px}
+.top.bar .iconbtn,.top.over .iconbtn{width:44px;height:44px}
+.top.over .mine{border-radius:2px;border-color:rgba(245,241,234,.55);background:transparent}
+.strip{height:96px;position:relative;background-color:#0E0C10;background-image:linear-gradient(90deg,#0E0C10 0%,#0E0C10 35%,rgba(14,12,16,.5) 48%,rgba(14,12,16,0) 65%),linear-gradient(180deg,rgba(10,9,12,.5),rgba(10,9,12,0) 22%),url(../talantasportscity.com/brand/stadium-plate-1440.webp);background-repeat:no-repeat;background-size:auto,auto,120% auto;background-position:0 0,0 0,-62% 100%}
+.wrap.acct{width:min(1160px,calc(100% - 64px))}
+.wrap.acct h1{font-size:44px;text-transform:uppercase;line-height:1}
+.wrap.acct .tabs{gap:4px;margin:18px 0 10px}
+.wrap.acct .tabs a{flex:1 1 auto;max-width:200px;border:0;background:var(--surface)}
+.wrap.acct .tabs a.on{background:var(--ink);color:var(--bg)}
+.wrap.acct .when a{display:inline-flex;align-items:center;min-height:44px}
+.wrap.acct .when a.on{box-shadow:none;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.wrap.acct .when a:not(.on){color:var(--muted)}
+.empty{background:var(--surface);padding:24px;margin:0 0 24px}
+.empty h2{font-family:Barlow,sans-serif;font-size:20px;font-weight:700;letter-spacing:0;margin:0 0 8px}
+.empty p{margin:0;color:var(--muted)}
+.find{display:inline-flex;align-items:center;min-height:48px;margin-top:16px;padding:0 20px;background:var(--primary);color:#fff;font-weight:700;text-decoration:none;border-radius:2px}
+.find:hover{background:var(--primary-hover)}
+.tripchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tripchips a{background:var(--bg);color:var(--ink);text-decoration:none;font-weight:600;border-radius:2px;padding:8px 16px}
+.wrap.acct .out{border:1.5px solid #85808A;border-radius:2px;background:var(--surface)}
+.foot.live{padding:36px 22px 28px}
+.foot-brand{max-width:1160px;margin:0 auto 24px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.foot-brand img{height:88px;width:auto}
+.foot-brand span{font-family:Anton,Impact,sans-serif;font-size:clamp(30px,8vw,44px);line-height:.95;letter-spacing:.01em;color:#fff}
+.foot.live .foot-grid{max-width:1160px}
+.assure{list-style:none;padding:0;margin:28px auto 0;max-width:1160px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.assure b{display:block;color:#F5F1EA;margin-bottom:2px}
+.foot-end{max-width:1160px;margin:24px auto 0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.social{display:flex;gap:8px;margin:0}
+.social a{width:44px;height:44px;display:grid;place-items:center;background:rgba(255,255,255,.08);color:#fff;text-decoration:none;margin:0}
+@media(max-width:899px){
+  .strip{height:76px;background-image:linear-gradient(180deg,rgba(10,9,12,.65),rgba(10,9,12,.25) 35%,rgba(10,9,12,.75)),url(../talantasportscity.com/brand/stadium-plate-1440.webp);background-size:auto,cover;background-position:0 0,50% 92%}
+  .top.bar,.top.over{padding:0 16px}
+  .top.bar .brand img.mark.wide,.top.over .brand img.mark.wide{display:none}
+  .top.bar .brand img.mark.mini,.top.over .brand img.mark.mini{display:block;width:36px;height:36px}
+}
+@media(max-width:599px){
+  .top.bar .brand-name .full,.top.over .brand-name .full{display:none}
+  .top.bar .brand-name .stack,.top.over .brand-name .stack{display:grid}
+  .top.bar .brand-name,.top.over .brand-name{font-size:24px;letter-spacing:.03em}
+  .top.bar .brand-name .stack span:last-child,.top.over .brand-name .stack span:last-child{margin-top:2px;font-size:10px;letter-spacing:.32em;color:rgba(255,255,255,.8)}
+  .top.bar #theme,.top.over #theme{display:none}
+  .top.over .tickets{display:none}
+}
+@media(max-width:1199px){
+  .top.bar .menu,.top.over .menu{display:inline-flex;align-items:center;justify-content:center}
+  .top.bar .nav,.top.over .nav{display:none}
+  .top.bar .nav.open,.top.over .nav.open{display:flex;position:absolute;top:60px;left:0;right:0;background:#0E0C10;padding:12px 22px;flex-direction:column}
+}
+.wrap.auth h1{font-family:Anton,Impact,sans-serif;font-size:36px;font-weight:400;letter-spacing:.02em;line-height:1;text-transform:uppercase;margin:0 0 16px}
+.wrap.auth .lead{margin:0 0 16px;max-width:none;color:var(--muted)}
+.wrap.auth label{font-weight:600;margin:0 0 16px;color:var(--muted)}
+.wrap.auth .alert{margin:0 0 16px;font-size:14px;font-weight:600;line-height:20px;color:var(--ink)}
+.wrap.auth input{min-height:52px;background:var(--surface)}
+.wrap.auth .otp{display:flex;gap:12px;margin-top:8px}
+.wrap.auth .otp input{flex:1 1 0;width:auto;min-width:0;min-height:64px;margin:0;padding:0;text-align:center;font-size:22px;font-weight:500}
+.wrap.auth .textlink{display:inline;margin:0;padding:0;border:0;background:transparent;color:var(--ink);font:500 16px Barlow,sans-serif;text-decoration:underline;cursor:pointer}
+.wrap.auth .textlink[hidden]{display:none}
+.wrap.auth .textlink[disabled]{color:var(--muted);text-decoration:none;cursor:default}
+.wrap.auth .resend{margin:18px 0 0;color:var(--muted);font-size:15px}
+.wrap.auth .swap{margin:16px 0 0}
+.wrap.auth .swap a{color:var(--ink)}
