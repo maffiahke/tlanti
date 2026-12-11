@@ -8,7 +8,7 @@
   ],
   "headers": [
     {
-      "source": "/(.*)\\.(?:css|js|webp|png|jpg|jpeg|svg|woff2?|ico|gif)",
+      "source": "/(.*)\\.(css|js|webp|png|jpg|jpeg|svg|woff2|ico|gif)",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }]
     },
     {
