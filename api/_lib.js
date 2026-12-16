@@ -106,16 +106,27 @@ function phaseMatches(phase, sectionId) {
 // Upstash Redis REST client (no SDK)
 // ---------------------------------------------------------------------------
 function redisClient(url, token) {
+  const headers = { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' };
+  // single command: POST <url> with ["PING"]
+  // pipeline:       POST <url>/pipeline with [["GET","a"],["SET","b",1]]
   async function pipeline(cmds) {
-    const r = await fetch(url, {
+    const r = await fetch(url + '/pipeline', {
       method: 'POST',
-      headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
+      headers,
       body: JSON.stringify(cmds),
     });
     if (!r.ok) throw new Error('KV error ' + r.status);
     return (await r.json()).map((x) => x.result);
   }
-  const cmd = (...args) => pipeline([args]).then((a) => a[0]);
+  async function cmd(...args) {
+    const r = await fetch(url, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify(args),
+    });
+    if (!r.ok) throw new Error('KV error ' + r.status);
+    return (await r.json()).result;
+  }
   return { pipeline, cmd };
 }
 
@@ -666,7 +677,7 @@ async function pingRedis(env) {
     const r = await fetch(url, {
       method: 'POST',
       headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
-      body: JSON.stringify([['PING']]),
+      body: JSON.stringify(['PING']),
       signal: AbortSignal.timeout(10000),
     });
     const text = await r.text();
