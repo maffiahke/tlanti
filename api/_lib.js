@@ -622,13 +622,31 @@ const SECTION_IDS = (() => {
 })();
 
 let _store = null;
+// Wrap a redis-backed store so any Redis failure logs the cause and falls back
+// to in-memory storage instead of crashing the serverless function with a 500.
+function resilientRedisStore(redis, memory) {
+  const out = { kind: 'redis' };
+  for (const key of Object.keys(redis)) {
+    if (typeof redis[key] !== 'function') { out[key] = redis[key]; continue; }
+    out[key] = async (...args) => {
+      try {
+        return await redis[key](...args);
+      } catch (err) {
+        console.error('[store] Redis error (' + key + '), falling back to memory:', err && (err.message || err), err && err.cause ? '| cause: ' + (err.cause.code || err.cause.message || err.cause) : '');
+        _store = memory;
+        return memory[key](...args);
+      }
+    };
+  }
+  return out;
+}
 function getStore(env) {
   if (_store) return _store;
   const url = env.KV_REST_API_URL || env.UPSTASH_REDIS_REST_URL;
   const token = env.KV_REST_API_TOKEN || env.UPSTASH_REDIS_REST_TOKEN;
   if (url && token) {
-    _store = redisStore(redisClient(url, token));
-    console.log('[store] Upstash Redis (' + url.replace(/^https?:\/\/[^/]+/, '$&') + ')');
+    _store = resilientRedisStore(redisStore(redisClient(url, token)), memoryStore());
+    console.log('[store] Upstash Redis (' + url.replace(/^https?:\/\/[^/]+/, '$&') + ') — falls back to memory if unreachable');
   } else {
     _store = memoryStore();
     console.log('[store] WARNING: in-memory fallback — orders and seat holds reset on cold start. Add Upstash Redis (Vercel Marketplace → Storage) for production.');
