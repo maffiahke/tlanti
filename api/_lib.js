@@ -143,18 +143,19 @@ for _, s in ipairs(held) do heldSet[s] = true end
 local capacity = tonumber(ARGV[2])
 local expiry = tonumber(ARGV[3])
 local requested = cjson.decode(ARGV[4])
+local target = tonumber(ARGV[5]) or #requested
 local picked = {}
 local function free(n)
   return n >= 1 and n <= capacity and not soldSet[tostring(n)] and not heldSet[tostring(n)]
 end
 for _, want in ipairs(requested) do
-  if #picked >= #requested then break end
+  if #picked >= target then break end
   local n = tonumber(want)
   if n and free(n) then table.insert(picked, n) end
 end
-if #picked < #requested then
+if #picked < target then
   for n = 1, capacity do
-    if #picked >= #requested then break end
+    if #picked >= target then break end
     if free(n) then table.insert(picked, n) end
   end
 end
@@ -222,9 +223,9 @@ function memoryStore() {
 function redisStore(client) {
   const soldKey = (id) => 'tsc:sold:' + id;
   const heldKey = (id) => 'tsc:held:' + id;
-  async function holdOne(id, requested) {
+  async function holdOne(id, requested, target) {
     const raw = await client.cmd('EVAL', HOLD_LUA, '2', soldKey(id), heldKey(id),
-      now(), SECTION_CAPACITY_DEFAULT, now() + EVENT.holdSeconds, JSON.stringify(requested));
+      now(), SECTION_CAPACITY_DEFAULT, now() + EVENT.holdSeconds, JSON.stringify(requested || []), target != null ? target : (requested || []).length);
     return JSON.parse(raw);
   }
   return {
@@ -244,12 +245,14 @@ function redisStore(client) {
       const bySection = new Map();
       for (const req of requested) {
         const id = String(req.section != null ? req.section : req).trim();
-        if (req.seat != null) (bySection.get(id) || bySection.set(id, []).get(id)).push(Number(req.seat));
-        else if (!bySection.has(id)) bySection.set(id, []);
+        if (!bySection.has(id)) bySection.set(id, { wants: [], need: 0 });
+        const entry = bySection.get(id);
+        entry.need++;
+        if (req.seat != null) entry.wants.push(Number(req.seat));
       }
       const out = [];
-      for (const [id, wants] of bySection) {
-        const picked = await holdOne(id, wants);
+      for (const [id, entry] of bySection) {
+        const picked = await holdOne(id, entry.wants, entry.need);
         if (!picked.length) return { error: 'Section ' + id + ' is sold out.' };
         const meta = sectionMeta(id);
         for (const seat of picked) {
