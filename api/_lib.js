@@ -654,4 +654,25 @@ function getStore(env) {
   return _store;
 }
 
-module.exports = { handleApi };
+module.exports = { handleApi, pingRedis };
+
+// One-shot Redis connectivity probe for /api/health diagnostics.
+async function pingRedis(env) {
+  const url = env.KV_REST_API_URL || env.UPSTASH_REDIS_REST_URL;
+  const token = env.KV_REST_API_TOKEN || env.UPSTASH_REDIS_REST_TOKEN;
+  if (!url || !token) return { ok: true, redis: 'not-configured', mode: 'memory' };
+  const started = Date.now();
+  try {
+    const r = await fetch(url, {
+      method: 'POST',
+      headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
+      body: JSON.stringify([['PING']]),
+      signal: AbortSignal.timeout(10000),
+    });
+    const body = await r.json().catch(() => null);
+    const result = body && body[0] ? body[0].result : null;
+    return { ok: result === 'PONG', redis: r.ok ? 'up' : 'error', status: r.status, ms: Date.now() - started };
+  } catch (err) {
+    return { ok: false, redis: 'down', ms: Date.now() - started, detail: err && (err.cause ? (err.cause.code || err.cause.message) : err.message) };
+  }
+}
