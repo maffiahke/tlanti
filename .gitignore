@@ -10,3 +10,4 @@ fade.gif
 
 .vercel
 .env*
+!.env.example
