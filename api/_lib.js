@@ -599,6 +599,8 @@ async function handleApi(req, res, url, env) {
 // section ids from the seat map (parsed from seats.html at cold start, with a committed fallback)
 const SECTION_IDS = (() => {
   try {
+    const fs = require('fs');
+    const path = require('path');
     const fallback = require('./_sectionids.js');
     const candidates = [
       path.join(process.cwd(), 'talantasportscenter.com', 'events', 'fc-bayern-munchen-vs-afc-ajax', 'seats.html'),
