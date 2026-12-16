@@ -669,9 +669,10 @@ async function pingRedis(env) {
       body: JSON.stringify([['PING']]),
       signal: AbortSignal.timeout(10000),
     });
-    const body = await r.json().catch(() => null);
+    const text = await r.text();
+    const body = (() => { try { return JSON.parse(text); } catch (e) { return null; } })();
     const result = body && body[0] ? body[0].result : null;
-    return { ok: result === 'PONG', redis: r.ok ? 'up' : 'error', status: r.status, ms: Date.now() - started };
+    return { ok: result === 'PONG', redis: r.ok ? 'up' : 'error', status: r.status, ms: Date.now() - started, host: new URL(url).host, sample: text.slice(0, 140) };
   } catch (err) {
     return { ok: false, redis: 'down', ms: Date.now() - started, detail: err && (err.cause ? (err.cause.code || err.cause.message) : err.message) };
   }
