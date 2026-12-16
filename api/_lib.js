@@ -487,7 +487,7 @@ async function handleApi(req, res, url, env) {
   }
 
   // ---- payment status polling --------------------------------------------------
-  if (pathn === '/payments/status.php') {
+  if (pathn === '/payments/status.php' || pathn === '/api/payments-status') {
     const reference = url.searchParams.get('reference') || '';
     const order = await store.getOrder(reference);
     if (!order) return json({ ok: false, error: 'Unknown reference.' });
@@ -499,7 +499,7 @@ async function handleApi(req, res, url, env) {
   }
 
   // ---- seat map flow -------------------------------------------------------------
-  if (pathn === '/seatmap/api.php') {
+  if (pathn === '/seatmap/api.php' || pathn === '/api/seatmap') {
     if (req.method === 'GET' && url.searchParams.get('action') === 'state') {
       const cookieId = getCookie(req, HOLD_COOKIE);
       const hold = cookieId ? await store.getHold(cookieId) : null;
@@ -582,7 +582,7 @@ async function handleApi(req, res, url, env) {
   }
 
   // ---- /pay/return -----------------------------------------------------------------
-  if (pathn === '/pay/return') {
+  if (pathn === '/pay/return' || pathn === '/api/pay-return') {
     const reference = url.searchParams.get('reference') || '';
     return send(res, 200,
       '<!doctype html><meta charset="utf-8"><title>Payment · ' + reference + '</title>' +
@@ -599,9 +599,7 @@ async function handleApi(req, res, url, env) {
 // section ids from the seat map (parsed from seats.html at cold start, with a committed fallback)
 const SECTION_IDS = (() => {
   try {
-    const fs = require('fs');
-    const path = require('path');
-    const fallback = JSON.parse(fs.readFileSync(path.join(__dirname, '_sectionids.json'), 'utf8'));
+    const fallback = require('./_sectionids.json');
     const candidates = [
       path.join(process.cwd(), 'talantasportscenter.com', 'events', 'fc-bayern-munchen-vs-afc-ajax', 'seats.html'),
       path.join(__dirname, '..', 'talantasportscenter.com', 'events', 'fc-bayern-munchen-vs-afc-ajax', 'seats.html'),
